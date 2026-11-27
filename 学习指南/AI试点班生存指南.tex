@@ -1,0 +1,583 @@
+\documentclass[UTF8,zihao=-4]{ctexart}
+
+\usepackage[a4paper,margin=2.25cm,headheight=15pt]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fit,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{fontawesome5}
+
+\definecolor{whublue}{HTML}{235789}
+\definecolor{whured}{HTML}{C0392B}
+\definecolor{whugreen}{HTML}{2E7D32}
+\definecolor{whuorange}{HTML}{D17A22}
+\definecolor{whugray}{HTML}{F4F6F8}
+\definecolor{whudark}{HTML}{202A33}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=whublue,
+  urlcolor=whublue,
+  citecolor=whublue,
+  pdftitle={武汉大学电子信息学院人工智能试点班生存指南},
+  pdfauthor={基于本地课程资料与2023版培养方案整理}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{武汉大学电子信息学院}
+\rhead{人工智能试点班生存指南}
+\cfoot{\thepage}
+
+\setlist[itemize]{leftmargin=1.5em,itemsep=0.25em,topsep=0.25em}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=0.25em,topsep=0.25em}
+\renewcommand{\arraystretch}{1.18}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\score}[1]{\textcolor{whuorange}{\bfseries #1}/5}
+\newcommand{\tagbox}[2]{\tcbox[colback=#1!10,colframe=#1!70!black,boxrule=0.4pt,arc=1.5mm,left=1mm,right=1mm,top=0.4mm,bottom=0.4mm,on line]{\footnotesize #2}}
+
+\newtcolorbox{rulebox}[2][]{
+  enhanced,
+  breakable,
+  colback=#2!6,
+  colframe=#2!70!black,
+  boxrule=0.8pt,
+  arc=2mm,
+  left=1.5mm,
+  right=1.5mm,
+  top=1mm,
+  bottom=1mm,
+  #1
+}
+
+\newtcolorbox{coursecard}[2][]{
+  enhanced,
+  breakable,
+  colback=white,
+  colframe=#2!75!black,
+  boxrule=0.7pt,
+  arc=2mm,
+  left=1.5mm,
+  right=1.5mm,
+  top=1mm,
+  bottom=1mm,
+  #1
+}
+
+\title{\bfseries 武汉大学电子信息学院\\人工智能试点班生存指南}
+\author{依据《2023版培养方案》与本地大一至大三课程资料整理}
+\date{2026年6月}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+这份指南面向电子信息学院人工智能试点班同学，目的不是替代培养方案，而是把培养方案中的学期安排、学分约束和本地课程资料里的真实学习负载翻译成可执行路线。核心结论很简单：大一要把数学、编程和数字逻辑打牢；大二是信号、随机、电子线路、最优化和 AI 导论集中交汇的关口；大三进入 DSP、机器学习、深度学习、视觉、研究实践与工程项目的高密度阶段；大四以毕设、科研/实习和选修补强收束。
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{资料依据与读法}
+
+\begin{rulebox}{whublue}
+\textbf{主要依据。} 官方依据为 \textbf{《【2023版培养方案】电子信息学院.pdf》}。本地资料依据为 \textbf{大一、大二、大三} 三个年级目录，以及 \textbf{\_课程整理索引} 中对软件构造、深度学习、机器学习、数字信号处理的整理清单。
+\end{rulebox}
+
+\subsection{这份指南如何判断难度}
+
+课程难度不是单看学分。本指南按四个维度给出 1 到 5 的主观评分：
+\begin{itemize}
+  \item \textbf{先修依赖：} 是否依赖高数、线代、概率、信号、电路、编程等多门课。
+  \item \textbf{数学密度：} 公式推导、变换、证明、矩阵和概率是否密集。
+  \item \textbf{实现负载：} 是否需要写代码、调工具链、跑实验、写报告。
+  \item \textbf{考试不确定性：} 是否容易出现综合题、推导题、工程细节题。
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{axis}[
+  ybar,
+  width=0.92\linewidth,
+  height=6.2cm,
+  ymin=0,
+  ymax=16,
+  ylabel={相对负载指数},
+  symbolic x coords={大一上,大一下,大一暑,大二上,大二下,大二暑,大三上,大三下,大四},
+  xtick=data,
+  x tick label style={rotate=35,anchor=east},
+  nodes near coords,
+  nodes near coords style={font=\scriptsize},
+  bar width=13pt,
+  enlarge x limits=0.07,
+  axis lines=left,
+  grid=major,
+  major grid style={draw=whugray}
+]
+\addplot[fill=whublue!65,draw=whublue] coordinates {
+  (大一上,9) (大一下,10) (大一暑,5) (大二上,14) (大二下,13) (大二暑,8) (大三上,15) (大三下,15) (大四,9)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{按课程密度、实验项目和复习资料体量估计的相对负载。大二上到大三下是连续高压区。}
+\end{figure}
+
+\subsection{官方硬约束}
+
+培养方案给出的关键约束如下：
+
+\begin{longtable}{p{0.28\linewidth}p{0.64\linewidth}}
+\toprule
+\textbf{项目} & \textbf{要求}\\
+\midrule
+学制与总学分 & 四年制，不少于 155 学分，总学时 2888。\\
+公共基础与专业教育 & 公共基础课程 64 学分，专业教育课程 79 学分。\\
+实践教学 & 实践教学 32 学分，占总学分 20.6\%，实践学时 904，占总学时 31.3\%。\\
+选修课程 & 选修课程 40 学分，占总学分 25.8\%，选修学时 672，占总学时 23.3\%。\\
+大类平台课 & 工程随机数学、数学物理方法、电子线路、数字系统基础、信号与系统、电工电子实验基础、电工电子工程训练等。\\
+AI 试点班方向必修 & 微机原理与接口技术、程序设计实践、人工智能导论、最优化方法、人工智能研究实践、数字信号处理、机器学习、深度学习、毕业论文（设计）。\\
+\bottomrule
+\end{longtable}
+
+\section{总路线图：先把路看全}
+
+\subsection{课程依赖图}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\linewidth}{!}{
+\begin{tikzpicture}[
+  node distance=7mm and 10mm,
+  course/.style={rectangle,rounded corners=1.5mm,draw=whublue!75,fill=whublue!7,align=center,minimum width=24mm,minimum height=7mm},
+  key/.style={rectangle,rounded corners=1.5mm,draw=whured!75,fill=whured!7,align=center,minimum width=26mm,minimum height=7mm},
+  opt/.style={rectangle,rounded corners=1.5mm,draw=whugreen!75,fill=whugreen!7,align=center,minimum width=25mm,minimum height=7mm},
+  arr/.style={-{Latex[length=2mm]},thick,draw=whudark!70}
+]
+\node[course] (calc) {高数 B1/B2};
+\node[course,below=of calc] (la) {线性代数 A};
+\node[course,below=of la] (prog) {程序设计 A};
+\node[course,right=of prog] (ds) {算法与数据结构};
+\node[course,right=of calc] (prob) {工程随机数学};
+\node[course,below=of prob] (mathphys) {数学物理方法};
+\node[course,below=of mathphys] (digital) {数字系统基础};
+\node[course,right=of digital] (micro) {微机原理};
+\node[course,right=of mathphys] (signals) {信号与系统};
+\node[course,above=of signals] (circuits) {电子线路};
+\node[key,right=of prob] (aiintro) {AI 导论};
+\node[key,right=of signals] (optm) {最优化方法};
+\node[key,right=of optm] (dsp) {数字信号处理};
+\node[key,above=of dsp] (ml) {机器学习};
+\node[key,below=of dsp] (research) {AI 研究实践};
+\node[key,right=of ml] (dl) {深度学习};
+\node[opt,right=of dsp] (vision) {图像处理\\与机器视觉};
+\node[opt,right=of research] (sc) {软件构造/\\工程项目};
+\node[key,right=17mm of dl] (thesis) {毕设/科研/实习};
+
+\draw[arr] (calc) -- (prob);
+\draw[arr] (la) -- (prob);
+\draw[arr] (calc) -- (mathphys);
+\draw[arr] (prog) -- (ds);
+\draw[arr] (ds) -- (ml);
+\draw[arr] (la) -- (ml);
+\draw[arr] (prob) -- (ml);
+\draw[arr] (aiintro) -- (ml);
+\draw[arr] (signals) -- (dsp);
+\draw[arr] (mathphys) -- (signals);
+\draw[arr] (circuits) -- (signals);
+\draw[arr] (optm) -- (ml);
+\draw[arr] (optm) -- (dl);
+\draw[arr] (dsp) -- (vision);
+\draw[arr] (ml) -- (dl);
+\draw[arr] (ml) -- (research);
+\draw[arr] (dl) -- (thesis);
+\draw[arr] (research) -- (thesis);
+\draw[arr] (vision) -- (thesis);
+\draw[arr] (sc) -- (thesis);
+\draw[arr] (digital) -- (micro);
+\draw[arr] (micro) -- (research);
+\end{tikzpicture}}
+\caption{AI 试点班的实际依赖链。AI 不只是机器学习课，它吃数学、编程、信号、电子系统和工程项目。}
+\end{figure}
+
+\subsection{四年节奏}
+
+\begin{longtable}{p{0.14\linewidth}p{0.28\linewidth}p{0.25\linewidth}p{0.23\linewidth}}
+\toprule
+\textbf{阶段} & \textbf{核心任务} & \textbf{不要拖欠} & \textbf{最好提前做}\\
+\midrule
+大一 & 高数、线代、程序设计、数字系统、数据结构、通识与基础实验 & 线代、C/C++ 基础、Verilog/Quartus 基本操作 & Python、Git、LaTeX、Markdown、基础 Linux/命令行。\\
+大二 & 随机数学、数学物理方法、电子线路、信号系统、微机、AI 导论、最优化 & 概率、傅里叶/拉普拉斯/z 变换、矩阵求导、线搜索 & 用 Python 复现最优化和 ML 小算法。\\
+大三 & DSP、机器学习、深度学习、视觉、AI 研究实践、软件项目 & DSP 变换关系、ML 公式与实验、DL 计算题、项目归档 & 固定一个研究/项目方向，开始毕设题目试探。\\
+大四 & 毕设、升学/就业、实习、选修补洞 & 文献阅读、实验记录、代码复现、论文写作 & 把大三项目沉淀成简历、作品集或论文雏形。\\
+\bottomrule
+\end{longtable}
+
+\section{大一：基础课不是前置剧情，是主线}
+
+\subsection{大一的目标}
+
+大一最重要的目标是建立三条底层能力：
+\begin{enumerate}
+  \item \textbf{数学表达能力：} 高数和线代要能服务后面的概率、优化、机器学习和信号处理。
+  \item \textbf{程序实现能力：} 程序设计 A、程序设计实践、数据结构决定你后面做实验和项目时是不是被语法/调试卡住。
+  \item \textbf{硬件抽象能力：} 数字系统基础、电工电子实验让你理解电信学院的工程底色。
+\end{enumerate}
+
+\subsection{推荐修习顺序}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,box/.style={draw,rounded corners=1.5mm,align=center,minimum height=7mm,fill=white}]
+\node[box,fill=whublue!8] (s1a) {高数 B1};
+\node[box,fill=whublue!8,right=8mm of s1a] (s1b) {线性代数 A};
+\node[box,fill=whublue!8,right=8mm of s1b] (s1c) {程序设计 A};
+\node[box,fill=whugreen!8,right=8mm of s1c] (s1d) {电工电子实验};
+\node[above=2mm of s1b] {大一上};
+\node[box,fill=whublue!8,below=11mm of s1a] (s2a) {高数 B2};
+\node[box,fill=whuorange!8,right=8mm of s2a] (s2b) {数字系统基础};
+\node[box,fill=whuorange!8,right=8mm of s2b] (s2c) {算法与数据结构};
+\node[box,fill=whugreen!8,right=8mm of s2c] (s2d) {新生研讨/通识};
+\node[above=2mm of s2b] {大一下};
+\node[box,fill=whured!8,below=11mm of s2b] (su1) {程序设计实践};
+\node[box,fill=whured!8,right=8mm of su1] (su2) {工程训练};
+\node[above=2mm of $(su1)!0.5!(su2)$] {大一暑};
+\draw[-{Latex[length=2mm]},thick] (s1a) -- (s2a);
+\draw[-{Latex[length=2mm]},thick] (s1b) -- (s2c);
+\draw[-{Latex[length=2mm]},thick] (s1c) -- (s2c);
+\draw[-{Latex[length=2mm]},thick] (s2c) -- (su1);
+\draw[-{Latex[length=2mm]},thick] (s2b) -- (su2);
+\end{tikzpicture}
+\caption{大一建议路径：先数学和 C/C++，再数据结构、数电和实践。}
+\end{figure}
+
+\subsection{课程细看}
+
+\begin{coursecard}{whublue}
+\textbf{高等数学 B1/B2} \hfill 难度 \score{4}\\
+\textbf{作用：} 是工程随机数学、数学物理方法、信号与系统、最优化的共同底座。极限、级数、多元微积分、积分变换的直觉后面会反复出现。\\
+\textbf{生存策略：} 不要只会套题。每章至少整理一页“概念-典型题-易错点”。进入大二前，要能看懂梯度、偏导、Taylor 展开和常见积分。
+\end{coursecard}
+
+\begin{coursecard}{whuorange}
+\textbf{线性代数 A} \hfill 难度 \score{5}\\
+\textbf{作用：} 机器学习、深度学习、最优化、图像处理几乎都在矩阵语言里发生。矩阵乘法、秩、特征值、正交、投影、二次型和 SVD 的理解越早越好。\\
+\textbf{本地依据：} 大一上目录中线性代数资料包含讲义、课程资料、历年试题与答案。\\
+\textbf{生存策略：} 线代不能拖到机器学习时再补。建议把“矩阵乘法表示线性变换”“特征向量表示不变方向”“正交投影表示最小二乘”三件事讲给自己听。
+\end{coursecard}
+
+\begin{coursecard}{whugreen}
+\textbf{程序设计 A + 算法与数据结构 + 程序设计实践} \hfill 难度 \score{4}\\
+\textbf{作用：} 后续机器学习、深度学习、数据挖掘、软件构造和 AI 研究实践都需要能独立调试代码。\\
+\textbf{本地依据：} 大一目录包含 \texttt{CS Programm Base}、\texttt{Algorithm and Data Structure}、\texttt{Programing with girlfriends}、\texttt{ProgrammingOperate} 等材料。\\
+\textbf{生存策略：} C/C++ 用来练基本功，Python 用来做 AI 实验。大一暑结束前，至少完成：会写排序/搜索/树/图基本算法；会用 Git 管项目；会用 Markdown 或 LaTeX 写实验报告。
+\end{coursecard}
+
+\begin{coursecard}{whured}
+\textbf{数字系统基础} \hfill 难度 \score{4}\\
+\textbf{作用：} 连接软件抽象和硬件实现。后续微机、嵌入式、电子系统实践都要用到组合逻辑、时序逻辑、状态机和 HDL 思维。\\
+\textbf{本地依据：} 大一下目录中有 \texttt{Digital System Base}、Quartus、Modelsim、实验代码与 PPT。\\
+\textbf{生存策略：} 数电不是背门电路。每个实验都要留下“需求-模块-仿真-板上现象-错误记录”。以后做硬件/边缘 AI/机器人时，这些记录会救命。
+\end{coursecard}
+
+\subsection{大一避坑}
+
+\begin{rulebox}{whuorange}
+\begin{itemize}
+  \item \textbf{不要把通识课挤爆专业课时间。} 通识要拿学分，但大一最值钱的是数学和编程的连续投入。
+  \item \textbf{不要只会 IDE。} 后续很多项目和数据集不是双击运行。会命令行、包管理、虚拟环境、路径处理很重要。
+  \item \textbf{不要让报告成为最后一天的排版灾难。} 大一就固定一个报告模板，后面所有实验复用。
+\end{itemize}
+\end{rulebox}
+
+\section{大二：真正的分水岭}
+
+\subsection{大二的压力来自交叉}
+
+大二不是单门课特别吓人，而是多条主线同时变陡：随机数学给机器学习提供概率语言，数学物理方法和信号系统提供变换语言，电子线路和微机提供工程硬件语言，最优化提供算法训练语言，AI 导论给方向感。
+
+\subsection{大二上：先把数理和 AI 入口打通}
+
+\begin{longtable}{p{0.18\linewidth}p{0.12\linewidth}p{0.32\linewidth}p{0.28\linewidth}}
+\toprule
+\textbf{课程} & \textbf{难度} & \textbf{难点} & \textbf{建议}\\
+\midrule
+工程随机数学 & \score{5} & 概率分布、随机变量、期望方差、条件概率、常见随机模型。 & 和机器学习一起预习：贝叶斯、极大似然、交叉验证、泛化误差。\\
+数学物理方法 & \score{4} & 复变、积分变换、特殊函数和偏微分方程思维。 & 不要孤立学公式，重点看它和信号、场论、频域分析的连接。\\
+电子线路 & \score{5} & 模电分析、器件非线性、实验误差和综合题。 & 画等效电路，整理常见放大电路、滤波、反馈的判断流程。\\
+大学物理 A/实验 & \score{4} & 物理量、建模、实验报告。 & 实验报告按“原理-数据-误差-结论”固定模板。\\
+人工智能导论 & \score{3} & 覆盖面大：知识表示、搜索、推理、机器学习、神经网络、CV、NLP、机器人。 & 它是地图，不是终点。每讲只抓关键词和后续课程接口。\\
+\bottomrule
+\end{longtable}
+
+\begin{rulebox}{whublue}
+\textbf{AI 导论怎么学。} 本地资料显示 AI 导论有第 1 到第 11 讲 PDF，覆盖绪论、知识表示、确定性/不确定性推理、图搜索/随机搜索/博弈搜索、数学基础、机器学习、神经网络、深度学习、计算机视觉、自然语言处理、机器人和前沿应用，并有往年卷与习题集。复习时先按“搜索-推理-学习-应用”四类归档，不要被材料数量带乱。
+\end{rulebox}
+
+\subsection{大二下：信号、微机、最优化同时上桌}
+
+\begin{coursecard}{whured}
+\textbf{信号与系统} \hfill 难度 \score{5}\\
+\textbf{官方位置：} 大类平台课，培养方案安排在第 4 学期。\\
+\textbf{本地依据：} 大二下目录包含总 PPT、章节课件、习题课、奥本海姆辅导与题解、往年卷等。\\
+\textbf{关键顺序：} 连续/离散信号基本运算 $\rightarrow$ LTI 系统与卷积 $\rightarrow$ Fourier 级数/变换 $\rightarrow$ Laplace/z 变换 $\rightarrow$ 系统函数与频率响应。\\
+\textbf{生存策略：} 后续 DSP 的痛苦程度，主要由信号系统基础决定。每学完一个变换，都要整理“定义、收敛域/适用条件、常用性质、典型系统意义、与其他变换的关系”。
+\end{coursecard}
+
+\begin{coursecard}{whuorange}
+\textbf{最优化方法} \hfill 难度 \score{4}\\
+\textbf{官方位置：} AI 试点班方向必修，培养方案安排在第 4 学期。\\
+\textbf{本地依据：} 本地笔记从 Armijo 型线搜索、Wolfe-Powell 条件开始，覆盖负梯度法、Newton 型方法、共轭梯度、非线性最小二乘、最优性条件和罚函数法。\\
+\textbf{关键顺序：} 凸性/梯度/Hessian $\rightarrow$ 线搜索 $\rightarrow$ 梯度下降 $\rightarrow$ Newton/拟 Newton $\rightarrow$ 共轭梯度 $\rightarrow$ 约束优化。\\
+\textbf{生存策略：} 用 Python 手写 3 个小算法：梯度下降 + Armijo，Newton 法，共轭梯度。只会背公式，到了机器学习和深度学习会很被动。
+\end{coursecard}
+
+\begin{coursecard}{whugreen}
+\textbf{微机原理与接口技术} \hfill 难度 \score{4}\\
+\textbf{官方位置：} AI 试点班方向必修，培养方案安排在第 4 学期。\\
+\textbf{本地依据：} 大二下目录包含 PPT 合集、8086、存储器、I/O、定时计数、串口、AD/DA 和 2006-2022 年试卷资料。\\
+\textbf{生存策略：} 把它当成“计算机如何接外设”的课。重点是寻址、中断、总线、存储器、定时器、串行通信和 AD/DA。做 AI 硬件、机器人、边缘系统时，这门课会回来。
+\end{coursecard}
+
+\subsection{大二暑：第三学期选修与项目}
+
+培养方案中带“三”的课程可能放在第三学期开设。AI 模块里有机器学习与大数据、自然语言处理、数据挖掘、智能机器人等；本地大二暑目录中有数据挖掘项目、开题/结题报告、PPT、代码和数据集。
+
+\begin{rulebox}{whugreen}
+\textbf{建议：} 如果大二暑选数据挖掘或机器学习与大数据，不要把它当短学期水课。它是大三机器学习和研究实践的预演。至少留下一个干净仓库：数据说明、baseline、模型比较、结果图、报告 PDF。
+\end{rulebox}
+
+\section{大三：AI 主战场}
+
+\subsection{大三上：DSP、机器学习和控制类课程的三线作战}
+
+\begin{coursecard}{whured}
+\textbf{数字信号处理} \hfill 难度 \score{5}\\
+\textbf{官方位置：} AI 试点班方向必修，培养方案安排在第 5 学期。\\
+\textbf{本地依据：} 整理索引指出 DSP 文件数不多但体量极大，主要来自教材 PDF、课后答案、课件、期中/期末资料；复习笔记明确把 DTFT/Sampling、DFT/FFT、z 变换、FIR/IIR、滤波器设计列为重点。\\
+\textbf{关键顺序：} 离散信号运算 $\rightarrow$ DTFT 与抽样 $\rightarrow$ LTI 与频率响应 $\rightarrow$ DFT/FFT $\rightarrow$ z 变换 $\rightarrow$ 滤波器结构 $\rightarrow$ IIR/FIR 设计。\\
+\textbf{考试重点：} DFT/FFT 计算与复杂度、z 变换零极点、FIR/IIR 结构、双线性变换、窗函数法、频率响应判断。\\
+\textbf{生存策略：} 每章都画一张“时域-频域-z 域-DFT”的关系图。DSP 不是记公式，是在不同表示之间切换。
+\end{coursecard}
+
+\begin{coursecard}{whublue}
+\textbf{机器学习} \hfill 难度 \score{5}\\
+\textbf{官方位置：} AI 试点班方向必修，培养方案安排在第 5 学期。\\
+\textbf{本地依据：} 机器学习整理索引显示实验数据集很多，包含 IMDB、MNIST/FashionMNIST、信用卡欺诈、人脸图片等；复习资料从 KNN、决策树、信息增益开始，覆盖分类/回归、聚类、降维、模型选择等。\\
+\textbf{关键顺序：} 监督/无监督/强化学习框架 $\rightarrow$ KNN/决策树/朴素贝叶斯 $\rightarrow$ 线性模型/SVM $\rightarrow$ 聚类/降维 $\rightarrow$ 集成学习 $\rightarrow$ 评估与泛化。\\
+\textbf{生存策略：} 对每个算法都整理五件事：目标函数或判别规则、训练过程、超参数、优缺点、从零实现的关键代码。实验中要把数据集和代码分开管理，避免文件数爆炸。
+\end{coursecard}
+
+\begin{coursecard}{whuorange}
+\textbf{自动控制原理/面向对象/Python 程序设计等选修} \hfill 难度 \score{3-4}\\
+\textbf{作用：} 自动控制连接机器人、系统建模和强化学习；面向对象与 Python 补工程能力。\\
+\textbf{建议：} 如果未来想做机器人、嵌入式智能或控制方向，自动控制值得认真学；如果未来偏软件/算法，Python 与软件工程规范要优先补齐。
+\end{coursecard}
+
+\subsection{大三下：深度学习、视觉、研究实践和软件项目}
+
+\begin{coursecard}{whured}
+\textbf{深度学习} \hfill 难度 \score{5}\\
+\textbf{官方位置：} AI 试点班方向必修，培养方案安排在第 6 学期或暑期。\\
+\textbf{本地依据：} 整理索引显示深度学习已有正式课件、复习课截图、期末复习指南、题集、李宏毅作业思考题和作业代码；复习指南明确覆盖回归/分类、CNN、Transformer、GAN、BERT、自监督、自编码器、对抗攻击、DQN、网络压缩、BN、XAI、域适应、终身学习、元学习。\\
+\textbf{关键顺序：} 机器学习基础 $\rightarrow$ 反向传播与优化 $\rightarrow$ CNN $\rightarrow$ Transformer $\rightarrow$ 生成模型 $\rightarrow$ 强化学习/安全/压缩/解释。\\
+\textbf{生存策略：} 计算题练 CNN 输出尺寸与参数量、交叉熵、Self-Attention、BN、DQN TD target；论述题按“问题背景-机制-优缺点-应用”写。代码层面至少跑通一个图像任务和一个序列任务。
+\end{coursecard}
+
+\begin{coursecard}{whublue}
+\textbf{图像处理与机器视觉} \hfill 难度 \score{4}\\
+\textbf{本地依据：} 本地复习文件把双线性插值、低通重建、DCT 高频、PCA/KLT vs DCT、锐化、椒盐噪声、中值滤波、形态学、霍夫曼、SIFT/HOG/LBP、注意力等易混概念按“直觉-公式-例子-易错点”整理。\\
+\textbf{关键顺序：} 图像采样与插值 $\rightarrow$ 空域增强 $\rightarrow$ 频域与变换编码 $\rightarrow$ 形态学 $\rightarrow$ 特征描述子 $\rightarrow$ 深度视觉/注意力。\\
+\textbf{生存策略：} 视觉课最怕概念边界混。所有概念都要配一个 3x3 或 2x2 小例子，能手算才算真懂。
+\end{coursecard}
+
+\begin{coursecard}{whugreen}
+\textbf{人工智能研究实践} \hfill 难度 \score{4}\\
+\textbf{官方位置：} AI 试点班方向必修，培养方案安排在第 5 学期。实际资料在大三下目录中包含作业、模拟顶会写作、项目、学术研究报告和医学影像工具。\\
+\textbf{生存策略：} 把它当成毕设预演：从第一周起建一个研究日志，记录论文、数据、代码、失败实验、图表和结论。不要到最后才拼报告。
+\end{coursecard}
+
+\begin{coursecard}{whuorange}
+\textbf{软件构造 / SoftwareConstruction} \hfill 难度 \score{4}\\
+\textbf{本地依据：} 整理索引显示该课包含课程说明、周课件、C\#/.NET 参考书、作业、复习知识库、最终大作业提交包和 WPF 源码项目。\\
+\textbf{作用：} 它不在 AI 方向必修骨架里，但对工程化 AI 很有价值。真实系统不是一个 notebook，而是需求、架构、界面、数据、异常处理、发布和文档的组合。\\
+\textbf{生存策略：} 大作业保留 README、架构图、运行说明、截图、Release 和 Source。不要把 bin/obj、数据集、日志和源码混在一起。
+\end{coursecard}
+
+\subsection{大三的课程组合建议}
+
+\begin{longtable}{p{0.18\linewidth}p{0.36\linewidth}p{0.36\linewidth}}
+\toprule
+\textbf{目标} & \textbf{优先课程组合} & \textbf{理由}\\
+\midrule
+读研/科研 AI & 机器学习、深度学习、AI 研究实践、最优化、概率、论文写作 & 研究生阶段最看重数学、复现、阅读和实验能力。\\
+算法工程 & 机器学习、深度学习、数据挖掘、NLP/视觉、软件构造、Python & 算法岗位需要模型理解和工程落地同时在线。\\
+智能硬件/机器人 & 微机、数字系统、传感器、自动控制、机器人、嵌入式、视觉 & 需要硬件接口、控制和感知算法协同。\\
+信号/通信智能 & 信号与系统、DSP、通信相关选修、机器学习、深度学习 & AI 在信号处理里常以检测、估计、分类和增强形式出现。\\
+\bottomrule
+\end{longtable}
+
+\section{大四：把前三年变成结果}
+
+虽然本地资料目前主要覆盖大一到大三，培养方案仍然明确第 8 学期有毕业论文（设计）5 学分。大四的核心不是“少上课”，而是把三年的课程能力压缩成一个可展示结果。
+
+\subsection{大四路线}
+
+\begin{enumerate}
+  \item \textbf{第 7 学期：} 补完方向选修，确定导师或项目方向，整理大三项目，开始文献综述。
+  \item \textbf{寒假：} 固定毕设题目、数据集和 baseline。最好在开题前已经能跑通第一版。
+  \item \textbf{第 8 学期：} 迭代实验、写论文、准备答辩、同步处理升学/就业材料。
+\end{enumerate}
+
+\begin{rulebox}{whured}
+\textbf{毕设选题建议。} 选题不要只看标题新不新。更重要的是：数据是否拿得到，评价指标是否明确，baseline 是否可复现，算力是否够，导师反馈是否稳定。一个可复现、可解释、有对比实验的小题，比一个空泛的大题更容易毕业和答辩。
+\end{rulebox}
+
+\section{课程难度总表}
+
+\begin{longtable}{p{0.18\linewidth}p{0.10\linewidth}p{0.20\linewidth}p{0.42\linewidth}}
+\toprule
+\textbf{课程} & \textbf{难度} & \textbf{最佳修习窗口} & \textbf{判断依据与建议}\\
+\midrule
+线性代数 A & \score{5} & 大一上 & AI 的矩阵语言。提前掌握投影、特征值、二次型。\\
+程序设计 A & \score{4} & 大一上 & 后续所有实验的底座。不要只会写作业题，要会调试和组织项目。\\
+算法与数据结构 & \score{4} & 大一下 & 机器学习和工程项目的算法素养。建议作为 AI 必备课对待。\\
+数字系统基础 & \score{4} & 大一下 & 数字逻辑、HDL、仿真和板级实验。\\
+工程随机数学 & \score{5} & 大二上 & ML 的概率底座。贝叶斯、期望、方差、分布要熟。\\
+数学物理方法 & \score{4} & 大二上 & 信号、场论和频域分析的数学底座。\\
+电子线路 & \score{5} & 大二上 & 电路分析和实验综合度高，不能考前突击。\\
+AI 导论 & \score{3} & 大二上 & 地图课，覆盖搜索、推理、ML、DL、CV、NLP、机器人。\\
+信号与系统 & \score{5} & 大二下 & DSP 前置核心。变换关系必须打牢。\\
+最优化方法 & \score{4} & 大二下 & ML/DL 的训练算法基础。建议手写算法。\\
+微机原理与接口 & \score{4} & 大二下 & 计算机系统与外设接口基础。\\
+数据挖掘/机器学习与大数据 & \score{4} & 大二暑 & 大三 ML 预演，重在项目闭环。\\
+数字信号处理 & \score{5} & 大三上 & 信号系统升级版，重在 DTFT/DFT/z 域和滤波器。\\
+机器学习 & \score{5} & 大三上 & 公式、算法和实验并重。数据集管理会影响效率。\\
+深度学习 & \score{5} & 大三下或暑 & 模型多、计算题和论述题并存，建议按模块复习。\\
+图像处理与机器视觉 & \score{4} & 大三下 & 公式、直觉和小例子要配套。\\
+AI 研究实践 & \score{4} & 大三下/第 5 学期附近 & 毕设预演，重在论文阅读和实验记录。\\
+软件构造 & \score{4} & 大三下 & 工程化能力，适合作为项目展示材料。\\
+\bottomrule
+\end{longtable}
+
+\section{学习方法：按课程类型处理}
+
+\subsection{数学推导课}
+
+代表课程：高数、线代、工程随机数学、数学物理方法、最优化、信号与系统、DSP。
+
+\begin{rulebox}{whublue}
+\textbf{四步法：} 先写定义，再写适用条件，再写常用性质，最后写一个能手算的例子。只背结论没有用，因为综合题通常考的是条件变化后的迁移。
+\end{rulebox}
+
+\subsection{编程与实验课}
+
+代表课程：程序设计、数据结构、程序设计实践、机器学习实验、深度学习作业、软件构造、AI 研究实践。
+
+\begin{itemize}
+  \item 每个项目都保留 \texttt{README}、运行环境、数据来源、命令、结果图、报告。
+  \item 数据集不要和源码混在一起。大文件放 \texttt{data/} 或单独数据目录，代码用相对路径。
+  \item 不要只交最终版。保留失败实验和 bug 记录，写报告时能解释为什么这样选。
+\end{itemize}
+
+\subsection{考试复习课}
+
+代表课程：AI 导论、信号与系统、DSP、机器学习、深度学习、图像处理。
+
+\begin{longtable}{p{0.2\linewidth}p{0.7\linewidth}}
+\toprule
+\textbf{复习材料} & \textbf{处理方式}\\
+\midrule
+课件 & 第一遍建立章节地图，第二遍标公式和例题，第三遍整理可考问题。\\
+往年卷 & 不要只记答案。把每道题归类到知识点，并写出变形题。\\
+复习笔记 & 先验证笔记和课件一致，再补自己的错题。\\
+实验报告 & 期末前回看实验代码和结果图，很多论述题能用项目例子支撑。\\
+\bottomrule
+\end{longtable}
+
+\section{资料管理建议}
+
+本地目录已经有 \textbf{\_课程整理索引}，建议继续沿用“先索引，后移动；先保留最终成果，再清理中间产物”的原则。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+\node[draw,rounded corners=2mm,fill=whublue!8,minimum width=31mm,minimum height=8mm] (raw) {原始资料};
+\node[draw,rounded corners=2mm,fill=whuorange!8,minimum width=31mm,minimum height=8mm,right=8mm of raw] (classify) {分类索引};
+\node[draw,rounded corners=2mm,fill=whugreen!8,minimum width=31mm,minimum height=8mm,right=8mm of classify] (study) {复习入口};
+\node[draw,rounded corners=2mm,fill=whured!8,minimum width=31mm,minimum height=8mm,right=8mm of study] (archive) {提交归档};
+\draw[-{Latex[length=2mm]},thick] (raw) -- (classify);
+\draw[-{Latex[length=2mm]},thick] (classify) -- (study);
+\draw[-{Latex[length=2mm]},thick] (study) -- (archive);
+\node[below=5mm of raw,align=center,text width=31mm] {课件、压缩包、数据集、截图};
+\node[below=5mm of classify,align=center,text width=31mm] {课件/教材/作业/复习/项目/环境};
+\node[below=5mm of study,align=center,text width=31mm] {一门课一个主入口 md 或 pdf};
+\node[below=5mm of archive,align=center,text width=31mm] {最终报告、PPT、源码、Release};
+\end{tikzpicture}
+\caption{课程资料整理的最小闭环。先让资料可找到，再谈删除和重命名。}
+\end{figure}
+
+\subsection{推荐目录结构}
+
+\begin{verbatim}
+课程名/
+  00_课程说明/
+  01_课件/
+  02_教材与参考书/
+  03_作业与实验/
+  04_复习资料/
+  05_项目与大作业/
+  06_提交归档/
+  90_软件安装包与环境/
+  98_数据集/
+  99_原始备份/
+\end{verbatim}
+
+\section{最后的路线建议}
+
+\begin{enumerate}
+  \item \textbf{大一别急着追热点。} 线代、编程、数据结构、数字系统的投入，回报会在大三集中出现。
+  \item \textbf{大二别让信号和随机掉队。} 这两门掉队，DSP、机器学习和深度学习都会变成背诵课。
+  \item \textbf{大三别只刷期末。} DSP、ML、DL、视觉、研究实践都可以产出项目材料。课程结束时至少留下两个可展示项目。
+  \item \textbf{大四别临时找题。} 毕设题目最好从大三项目或研究实践自然延伸出来。
+\end{enumerate}
+
+\begin{rulebox}{whured}
+\textbf{一句话版。} 武大电信 AI 试点班的生存路线不是“会调包就行”，而是“数学能推、代码能跑、信号能懂、硬件不怕、项目能交、论文能写”。每学年都要给下一学年还债或铺路，别把所有债留到大三下。
+\end{rulebox}
+
+\appendix
+\section{本指南引用的本地资料清单}
+
+\begin{longtable}{p{0.24\linewidth}p{0.66\linewidth}}
+\toprule
+\textbf{资料} & \textbf{用途}\\
+\midrule
+2023版培养方案 & 学分、学期、AI 试点班方向必修、实践和选修要求。\\
+课程整理索引 README & 课程资料整理原则、课程体量和优先级。\\
+深度学习整理清单 & 深度学习资料结构、复习体系和作业代码情况。\\
+机器学习整理清单 & 机器学习资料结构、实验数据集和复习资料入口。\\
+数字信号处理整理清单 & DSP 课件、教材、答案、试题和复习资料入口。\\
+软件构造整理清单 & 软件构造课程说明、作业、项目和提交归档情况。\\
+最优化复习笔记 & 最优化课程重点：Armijo、Wolfe-Powell、梯度/Newton/共轭梯度等。\\
+机器学习期末复习 & 机器学习复习重点：KNN、决策树、信息增益、模型选择等。\\
+DSP 期末复习 & DSP 复习重点：DTFT、Sampling、DFT、FFT、z 变换、滤波器等。\\
+深度学习期末指南 & 深度学习考点地图和题型建议。\\
+视觉易混概念复习 & 图像处理与视觉易混概念。\\
+\bottomrule
+\end{longtable}
+
+\end{document}

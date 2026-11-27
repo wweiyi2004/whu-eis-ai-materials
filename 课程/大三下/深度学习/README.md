@@ -1,0 +1,22 @@
+# 深度学习
+
+[返回大三下](../README.md)
+
+## 作业与实验
+
+- [CNN数字识别PPT.pptx](%E4%BD%9C%E4%B8%9A%E4%B8%8E%E5%AE%9E%E9%AA%8C/CNN%E6%95%B0%E5%AD%97%E8%AF%86%E5%88%ABPPT.pptx)
+- [CNN数字识别设计文档.docx](%E4%BD%9C%E4%B8%9A%E4%B8%8E%E5%AE%9E%E9%AA%8C/CNN%E6%95%B0%E5%AD%97%E8%AF%86%E5%88%AB%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3.docx)
+- [CNN数字识别设计文档.md](%E4%BD%9C%E4%B8%9A%E4%B8%8E%E5%AE%9E%E9%AA%8C/CNN%E6%95%B0%E5%AD%97%E8%AF%86%E5%88%AB%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3.md)
+
+## 复习笔记
+
+- [深度学习_启发式循序渐进题集.pdf](%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0_%E5%90%AF%E5%8F%91%E5%BC%8F%E5%BE%AA%E5%BA%8F%E6%B8%90%E8%BF%9B%E9%A2%98%E9%9B%86.pdf)
+- [深度学习期末复习指南.md](%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E6%8C%87%E5%8D%97.md)
+- [深度学习期末复习指南.pdf](%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E6%8C%87%E5%8D%97.pdf)
+
+## 源码
+
+- [MyPractice](%E6%BA%90%E7%A0%81/MyPractice)（5 个文件）
+- [作业1](%E6%BA%90%E7%A0%81/%E4%BD%9C%E4%B8%9A1)（1 个文件）
+
+源码保留课程实验的目录和主要项目文件。按代码设置相应的编译器、库或数据路径。
